@@ -1,0 +1,28 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: train/Dockerfile
+    env_file:
+      - .env
+    environment:
+      MODEL_PATH: /models/model.pkl
+    volumes:
+      - models:/models
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      MODEL_PATH: /models/model.pkl
+    volumes:
+      - models:/models
+    ports:
+      - "8000:8000"
+    depends_on:
+      train:
+        condition: service_completed_successfully
+
+volumes:
+  models:
