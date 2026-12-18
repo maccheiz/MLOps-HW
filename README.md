@@ -173,3 +173,23 @@ jupyter notebook 03_mlflow.ipynb
 ### GitHub Actions
 
 На каждый push и pull request в Actions запускается pytest на Ubuntu с Python 3.12. [Посмотреть запуски](https://github.com/maccheiz/MLOps-HW/actions/workflows/tests.yml).
+
+### Streamlit
+
+```bash
+pip install streamlit==1.68.0
+streamlit run app.py
+```
+
+Открой http://localhost:8501. После запуска ноутбука автоматически сравниваются первый и последний CSV из models/ по дате. Можно загрузить свои файлы в «Было» и «Стало». Нужен столбец prediction или price с ценой за ночь в фунтах.
+
+Для пробы сохрани в CSV:
+
+```csv
+prediction
+80
+115
+230
+```
+
+На первом графике сравниваем доли квартир в одинаковых ценовых интервалах, на втором смотрим цены по процентилям. Так видно, уехали цены у всех квартир или только у самых дорогих.
