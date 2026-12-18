@@ -169,3 +169,7 @@ jupyter notebook 03_mlflow.ipynb
 ### Тесты
 
 Установи зависимости командой **pip install -r requirements-test.txt**, затем запусти **pytest** из корня. S3 подменяем, модель обучаем на 60 выдуманных квартирах, API проверяем через TestClient.
+
+### GitHub Actions
+
+На каждый push и pull request в Actions запускается pytest на Ubuntu с Python 3.12. [Посмотреть запуски](https://github.com/maccheiz/MLOps-HW/actions/workflows/tests.yml).
