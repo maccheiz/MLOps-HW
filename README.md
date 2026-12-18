@@ -152,3 +152,16 @@ Invoke-RestMethod -Uri http://localhost:8000/predict -Method Post -ContentType "
 - `feature/pipeline` - 02_pipeline.ipynb
 - `feature/docker-batch` - train/
 - `feature/docker-api` - api/, compose.yaml
+
+## ДЗ2. Сколько листьев нужно Лондону
+
+Из корня проекта в Python 3.12:
+
+```bash
+pip install -r train/requirements.txt mlflow-skinny==3.18.2 jupyter
+jupyter notebook 03_mlflow.ipynb
+```
+
+Перед запуском задай AWS_ACCESS_KEY_ID и AWS_SECRET_ACCESS_KEY в окружении. Настройки S3 те же, что выше. Выполни ячейки по порядку. Сравниваем 12 и 31 лист на одном разбиении квартир. С 31 листом MAE вышла 64.52 £, с 12 получилось 65.36 £. Лондон всё ещё дорогой, зато теперь знаем насколько ошибаемся :)
+
+В mlruns/ лежат параметры, метрики и обученный Pipeline для каждого запуска. В models/ появятся CSV с прогнозами второго варианта по датам.
